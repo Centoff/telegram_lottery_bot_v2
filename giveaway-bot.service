@@ -1,0 +1,17 @@
+[Unit]
+Description=GigaCode Giveaway Bot
+After=network.target
+
+[Service]
+Type=simple
+User=centoff
+WorkingDirectory=/home/centoff/bot
+ExecStartPre=/bin/sh -c 'echo "" > /home/centoff/bot/bot.log'
+ExecStart=/home/centoff/bot/venv/bin/python /home/centoff/bot/main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/centoff/bot/bot.log
+StandardError=append:/home/centoff/bot/bot.log
+
+[Install]
+WantedBy=multi-user.target
